@@ -1,0 +1,51 @@
+---
+title: "Assignment 5"
+Author: "Salma Kinawi"
+output: html_document
+date: "2025-10-02"
+---
+[Project GitHub repository] 
+https://github.com/salmakinawi/BIOL_432_Assignment5.git
+
+
+```{r setup, message=FALSE, warning=FALSE}
+#load libraries
+library(tidyverse)
+library(readr)
+library(dplyr)
+```
+
+```{r}
+#import data and look at structure briefly
+MData <- read.csv("measuremnets.csv")
+head(MData)
+str(MData)
+```
+
+```{r}
+#make a new column columns Sp that shortens the genus name to only the first letter and period
+MData<-MData %>%
+  mutate(
+    Sp = sub("^([A-Z])[a-zA-Z]+\\s+(.+)$", "\\1. \\L\\2", Organism, perl = TRUE)
+     #capture the first letter of genus and then capture everything else followeing that
+    #put the genus inital with a period directly after
+    #make the entire rest of the string lowercase
+    #perl=TRUE is there so that a capital L is not added
+  )
+
+head(MData[, c("Organism", "Sp")]) #compare the Organism column and the columnn Sp just made
+```
+
+```{r}
+#create a new dataset that has Sp instead Organism
+data<-MData %>%
+  mutate()  %>%
+  select(Sp, everything(), -Organism) #put the Sp column and add all the other columns form Mdata expect, Organism column
+head(data) #check that the column has been replaced
+```
+
+```{r}
+#make a csv with the new dataset
+write.csv(data, "MeasShort.csv", row.names = FALSE)
+```
+
